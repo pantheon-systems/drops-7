@@ -125,9 +125,9 @@ function _field_ui_row_region($row, $regions) {
 /**
  * Returns the region to which a row in the 'Manage fields' screen belongs.
  *
- * This function is used as a #region_callback in
- * field_ui_field_overview_form(). It is called during
- * field_ui_table_pre_render().
+ * @deprecated Region detection is handled by _field_ui_row_region(); this
+ *   function is no longer called by core and is kept for backwards
+ *   compatibility only.
  */
 function field_ui_field_overview_row_region($row) {
   switch ($row['#row_type']) {
@@ -144,9 +144,9 @@ function field_ui_field_overview_row_region($row) {
 /**
  * Returns the region to which a row in the 'Manage display' screen belongs.
  *
- * This function is used as a #region_callback in
- * field_ui_field_overview_form(), and is called during
- * field_ui_table_pre_render().
+ * @deprecated Region detection is handled by _field_ui_row_region(); this
+ *   function is no longer called by core and is kept for backwards
+ *   compatibility only.
  */
 function field_ui_display_overview_row_region($row) {
   switch ($row['#row_type']) {
@@ -373,7 +373,6 @@ function field_ui_field_overview_form($form, &$form_state, $entity_type, $bundle
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf')),
       '#row_type' => 'field',
-      '#region_callback' => 'field_ui_field_overview_row_region',
       'label' => array(
         '#markup' => check_plain($instance['label']),
       ),
@@ -442,7 +441,6 @@ function field_ui_field_overview_form($form, &$form_state, $entity_type, $bundle
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf')),
       '#row_type' => 'extra_field',
-      '#region_callback' => 'field_ui_field_overview_row_region',
       'label' => array(
         '#markup' => check_plain($extra_field['label']),
       ),
@@ -495,7 +493,6 @@ function field_ui_field_overview_form($form, &$form_state, $entity_type, $bundle
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf', 'add-new')),
       '#row_type' => 'add_new_field',
-      '#region_callback' => 'field_ui_field_overview_row_region',
       'label' => array(
         '#type' => 'textfield',
         '#title' => t('New field label'),
@@ -599,7 +596,6 @@ function field_ui_field_overview_form($form, &$form_state, $entity_type, $bundle
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf', 'add-new')),
       '#row_type' => 'add_new_field',
-      '#region_callback' => 'field_ui_field_overview_row_region',
       'label' => array(
         '#type' => 'textfield',
         '#title' => t('Existing field label'),
@@ -992,7 +988,6 @@ function field_ui_display_overview_form($form, &$form_state, $entity_type, $bund
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf')),
       '#row_type' => 'field',
-      '#region_callback' => 'field_ui_display_overview_row_region',
       '#js_settings' => array(
         'rowHandler' => 'field',
         'defaultFormatter' => $field_types[$field['type']]['default_formatter'],
@@ -1161,7 +1156,6 @@ function field_ui_display_overview_form($form, &$form_state, $entity_type, $bund
     $table[$name] = array(
       '#attributes' => array('class' => array('draggable', 'tabledrag-leaf')),
       '#row_type' => 'extra_field',
-      '#region_callback' => 'field_ui_display_overview_row_region',
       '#js_settings' => array('rowHandler' => 'field'),
       'human_name' => array(
         '#markup' => check_plain($extra_field['label']),

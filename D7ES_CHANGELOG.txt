@@ -1,5 +1,7 @@
-Drupal 7.110, XXXX-XX-XX
+Drupal 7.110, 2026-12-15
 ------------------------
+- Fixes PHP 8.4 phar wrapper deprecations.
+- Deprecate #region_callback to align with modern Drupal.
 
 Drupal 7.109, 2026-11-18
 ------------------------
